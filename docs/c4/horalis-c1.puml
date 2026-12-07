@@ -1,0 +1,29 @@
+@startuml horalis-c1
+!include <C4/C4_Context>
+
+LAYOUT_WITH_LEGEND()
+
+title Horalis - C1 - Diagrama de contexto (estado atual, HEAD 2025-11)
+
+Person(equipe, "Equipe da clínica", "Admin, recepção e profissionais das clínicas clientes")
+Person(paciente, "Paciente", "Marca consultas pelo app e recebe lembretes")
+Person(time, "Time técnico da Horalis", "Opera a plataforma, faz deploy e roda comandos administrativos")
+
+System(horalis, "Horalis", "SaaS de agendamento para clínicas: painel web, API do app do paciente e lembretes automáticos de consulta")
+
+System_Ext(app, "App do paciente", "Aplicativo móvel nas lojas; não faz parte deste repositório")
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)", "Canal principal dos lembretes")
+System_Ext(twilio, "Twilio", "SMS: canal de fallback dos lembretes")
+System_Ext(sentry, "Sentry", "Monitoramento de erros")
+
+Rel(equipe, horalis, "Gerencia agenda, agendamentos, pacientes, anexos e lista de espera", "HTTPS, navegador")
+Rel(paciente, app, "Consulta horários, marca, reagenda e cancela consultas", "App móvel")
+Rel(app, horalis, "Chama a API v1", "HTTPS/JSON, token Bearer")
+Rel(horalis, whatsapp, "Envia lembrete por template", "HTTPS/JSON")
+Rel(horalis, twilio, "Envia lembrete por SMS quando o WhatsApp não se aplica ou falha", "HTTPS/REST")
+Rel(whatsapp, paciente, "Entrega o lembrete", "WhatsApp")
+Rel(twilio, paciente, "Entrega o lembrete", "SMS")
+Rel(horalis, sentry, "Reporta exceções", "HTTPS")
+Rel(time, horalis, "Opera, faz deploy e roda comandos Artisan", "Pipeline de deploy, Artisan")
+
+@enduml
