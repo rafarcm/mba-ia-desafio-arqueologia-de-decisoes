@@ -77,7 +77,7 @@ O trabalho teve duas fases.
 **Prompt 1: o pedido inicial ao Claude Code (escrito por mim).**
 
 ```text
-Faça a leitura do arquivo README.md e realize as alerações a fim de atender a TODOS os critérios para a realização do desafio proposto.
+Faça a leitura geral do projeto para entender a arquitetura atual, os históricos do git e de rastors incompletos, as decisões arquiteturais da Horalis e o retrato da arquitetura de hoje, sem inventar nada.
 ```
 
 **Prompt 2: critérios de investigação, adaptados do enunciado.** O Claude Code seguiu estas regras durante todo o trabalho:
